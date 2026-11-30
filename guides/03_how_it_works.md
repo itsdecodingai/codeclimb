@@ -44,7 +44,7 @@ Each trial is its own Compose project, limited to 6 CPUs and 6144 MB:
 |---|---|---|---|
 | `main`, the trial container | The harness, Claude Code, and the app it builds in `/app`. It holds a Docker CLI and no daemon | No | While the harness works |
 | `dind`, the sidecar | A Docker daemon (`docker:27-dind`). Every sandbox the build starts runs here, and only this trial's containers can reach it | Yes | While the harness works |
-| `inngest` | The [Inngest](https://inngest.link/dai-gh) dev server, started before the harness. Inngest trials only | No | While the harness works |
+| `inngest` | The Inngest dev server, started before the harness. Inngest trials only | No | While the harness works |
 | verifier `main` and its own sidecar | `verifier/run.py` on a clean copy of the collected `/app` | Sidecar only | For grading, in an environment of its own (`environment_mode = "separate"`) |
 
 `main` shares the sidecar's network (`network_mode: service:dind`) and both mount the `app` volume at `/app`, so a bind mount of `/app` that the build hands to the sidecar's daemon names the same files ([docs/adr/0001](../docs/adr/0001-trial-container-shares-the-sidecar-network.md)).

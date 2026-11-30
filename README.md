@@ -98,23 +98,23 @@ Nearly every build passes all 34 basic tests (reward 1.0), so `tests` is the sha
 
 | Stack | Workflow | $ / trial | min / trial | tests |
 |---|---|---|---|---|
-| [Inngest](https://inngest.link/dai-gh) | one-shot, bare Claude Code | 12.65 | 46.9 | 95.3% |
+| Inngest | one-shot, bare Claude Code | 12.65 | 46.9 | 95.3% |
 | LangChain | one-shot, bare Claude Code | 13.53 | 83.0 | 94.8% |
-| [Inngest](https://inngest.link/dai-gh) | Matt Pocock's skills software factory + vendor skills, MCP servers and docs | 30.92 | 112.7 | 90.8% |
+| Inngest | Matt Pocock's skills software factory + vendor skills, MCP servers and docs | 30.92 | 112.7 | 90.8% |
 | LangChain | Matt Pocock's skills software factory + vendor skills, MCP servers and docs | 29.23 | 110.3 | 89.5% |
 
 The run answers 4 comparisons, each on both stacks:
 
 ![The 4 comparisons of the benchmark, Inngest vs. LangChain: vendor setup, software factory, code quality, adding features and solving bugs](assets/example-benchmark-comparisons.png)
 
-**Vendor setups.** One-shot builds per stack and setup (an arm, in this repo's words), mean of 3 trials: `bare` scores 95% on both stacks, and [Inngest](https://inngest.link/dai-gh) builds finish 1.6 to 1.8 times faster except on `mcp-docs`:
+**Vendor setups.** One-shot builds per stack and setup (an arm, in this repo's words), mean of 3 trials: `bare` scores 95% on both stacks, and Inngest builds finish 1.6 to 1.8 times faster except on `mcp-docs`:
 
 | Stack | Setup | $ / trial | min / trial | Hidden | Real | Hidden + real |
 |---|---|---|---|---|---|---|
-| [Inngest](https://inngest.link/dai-gh) | `bare` | 12.65 | 46.9 | 95.0% | 96.1% | 95.3% |
-| [Inngest](https://inngest.link/dai-gh) | `skills` | 11.57 | 45.8 | 92.5% | 88.5% | 91.3% |
-| [Inngest](https://inngest.link/dai-gh) | `mcp-docs` | 13.49 | 71.1 | 87.5% | 92.2% | 88.9% |
-| [Inngest](https://inngest.link/dai-gh) | `full` | 11.81 | 48.0 | 93.3% | 100% | 95.3% |
+| Inngest | `bare` | 12.65 | 46.9 | 95.0% | 96.1% | 95.3% |
+| Inngest | `skills` | 11.57 | 45.8 | 92.5% | 88.5% | 91.3% |
+| Inngest | `mcp-docs` | 13.49 | 71.1 | 87.5% | 92.2% | 88.9% |
+| Inngest | `full` | 11.81 | 48.0 | 93.3% | 100% | 95.3% |
 | LangChain | `bare` | 13.53 | 83.0 | 95.8% | 92.6% | 94.8% |
 | LangChain | `skills` | 13.77 | 73.0 | 94.2% | 100% | 95.9% |
 | LangChain | `mcp-docs` | 13.86 | 75.0 | 90.0% | 91.2% | 90.4% |
@@ -124,11 +124,11 @@ The run answers 4 comparisons, each on both stacks:
 
 | Stack | Metric | `full` one-shot | Software factory | Change |
 |---|---|---|---|---|
-| [Inngest](https://inngest.link/dai-gh) | $ / trial | 11.81 | 30.92 | 2.6x |
-| [Inngest](https://inngest.link/dai-gh) | min / trial | 48.0 | 112.7 | 2.3x |
-| [Inngest](https://inngest.link/dai-gh) | Hidden tests | 93.3% | 96.7% | +3.4 % |
-| [Inngest](https://inngest.link/dai-gh) | Real tests | 100% | 77.6% | −22.4 % |
-| [Inngest](https://inngest.link/dai-gh) | Tickets done (mean) | n/a | 34.0 of 39 | |
+| Inngest | $ / trial | 11.81 | 30.92 | 2.6x |
+| Inngest | min / trial | 48.0 | 112.7 | 2.3x |
+| Inngest | Hidden tests | 93.3% | 96.7% | +3.4 % |
+| Inngest | Real tests | 100% | 77.6% | −22.4 % |
+| Inngest | Tickets done (mean) | n/a | 34.0 of 39 | |
 | LangChain | $ / trial | 15.01 | 29.23 | 1.9x |
 | LangChain | min / trial | 78.1 | 110.3 | 1.4x |
 | LangChain | Hidden tests | 94.2% | 90.8% | −3.4 % |
@@ -139,7 +139,7 @@ The run answers 4 comparisons, each on both stacks:
 
 **Code quality.** The factory writes twice the files, about 40% fewer type escapes, fewer than half the lint findings, and takes test coverage from about 30% to about 70%:
 
-| Metric | [Inngest](https://inngest.link/dai-gh) `full` one-shot | Inngest factory | LangChain `full` one-shot | LangChain factory |
+| Metric | Inngest `full` one-shot | Inngest factory | LangChain `full` one-shot | LangChain factory |
 |---|---|---|---|---|
 | Files | 33 | 67 | 31 | 62 |
 | Code lines | 4,466 | 6,016 | 4,886 | 5,022 |
@@ -151,7 +151,7 @@ The run answers 4 comparisons, each on both stacks:
 
 **Adding features and solving bugs.** 4 features and 6 bugs per stack (the maintenance tasks), each run 3 times from a reference build on the `bare` setup: LangChain nails all 30 trials, and the difference in cost and coding time collapses:
 
-| | [Inngest](https://inngest.link/dai-gh) | LangChain |
+| | Inngest | LangChain |
 |---|---|---|
 | All trials | 27/30 | 30/30 |
 | Features | 10/12 | 12/12 |
