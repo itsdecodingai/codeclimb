@@ -1,6 +1,6 @@
 # How it works
 
-After this guide you know what one trial does, what an arm changes, how the verifier turns a build into a reward, which files a run writes and where the code for each part lives.
+After this guide you know what one trial does, how tasks, jobs and trials map to containers, what an arm changes, how the verifier turns a build into a reward, which files a run writes and where the code for each part lives.
 
 This is a map. The contract is [docs/codeclimb-eval-spec.md](../docs/codeclimb-eval-spec.md): each section below names the benchmark spec section that holds the detail and the measurements. Words: [GLOSSARY.md](../GLOSSARY.md).
 
@@ -23,6 +23,35 @@ flowchart LR
 4. **Grade.** A separate verifier container receives the artifacts, runs `npm ci --ignore-scripts`, rebuilds the images, starts the services and reruns the checks. Results the harness left behind count for nothing.
 
 Benchmark spec sections: Task, Trial environment, Verifier.
+
+## Tasks, jobs and parallel trials
+
+![Harbor takes trials from a queue and runs them side by side: Claude Code in a trial container, a Docker sandbox sidecar beside it, and a separate verifier container that grades the code](../assets/architecture.png)
+
+Three Harbor words name three different things:
+
+| Word | What it is | Where it lives | How many |
+|---|---|---|---|
+| Task | What to do and how it is graded: the instruction, the environment and the tests | `tasks/codeclimb-<stack>/`, and one folder per maintenance task | 2 build tasks, 20 maintenance tasks |
+| Job | One task run under one configuration: the harness, the model, the arm, the workflow, the number of trials, the budget cap | `job-configs/<stack>-<arm>.yaml` for a build cell; `run-all.sh` generates a maintenance task's job file | 30: 5 build cells and 10 maintenance tasks per stack |
+| Trial | One harness doing one task once | `jobs/<job>/<task>__<id>/` | 90: `n_attempts: 3` per job |
+
+`job-configs/run-all.sh [slots]` is the queue. It runs at most `slots` jobs at once (default 3), one trial per job at a time (`n_concurrent_trials: 1`): the two pocock jobs first, because they are the longest, then the rest in shuffled order. Trials share the host's Docker engine; each gets its own containers, `app` volume and Docker daemon.
+
+Each trial is its own Compose project, limited to 6 CPUs and 6144 MB:
+
+| Container | Runs | Privileged | Exists |
+|---|---|---|---|
+| `main`, the trial container | The harness, Claude Code, and the app it builds in `/app`. It holds a Docker CLI and no daemon | No | While the harness works |
+| `dind`, the sidecar | A Docker daemon (`docker:27-dind`). Every sandbox the build starts runs here, and only this trial's containers can reach it | Yes | While the harness works |
+| `inngest` | The [Inngest](https://inngest.link/dai-gh) dev server, started before the harness. Inngest trials only | No | While the harness works |
+| verifier `main` and its own sidecar | `verifier/run.py` on a clean copy of the collected `/app` | Sidecar only | For grading, in an environment of its own (`environment_mode = "separate"`) |
+
+`main` shares the sidecar's network (`network_mode: service:dind`) and both mount the `app` volume at `/app`, so a bind mount of `/app` that the build hands to the sidecar's daemon names the same files ([docs/adr/0001](../docs/adr/0001-trial-container-shares-the-sidecar-network.md)).
+
+Two coding agents appear in a trial, at different levels. Claude Code is the harness: it runs in `main` and writes CodeClimb. The CodeClimb it builds has a coding agent of its own, the coder, whose tools act inside sandboxes on the sidecar. On mock nights the coder runs on scripted models, so the 34 checks spend nothing.
+
+Benchmark spec sections: Trial environment, Jobs, repeats, cost.
 
 ## The two stacks
 
@@ -71,6 +100,21 @@ A maintenance task is graded differently: it is resolved when its target tests p
 A trial that did not pass is regraded once from its recorded artifacts, and the regrade counts. The rule is the same on both stacks.
 
 Benchmark spec sections: Verifier, Hidden and real checks, Maintenance tasks.
+
+## The article's words
+
+The run is written up in [I Benchmarked My Claude Code Setup. I Was Shocked.](https://www.decodingai.com/p/inngest-vs-langchain-coding-agents-benchmark) The article uses everyday words where this repo uses [GLOSSARY.md](../GLOSSARY.md)'s:
+
+| The article says | This repo says | Where |
+|---|---|---|
+| Coding agent | Harness | `agents:` in a job file |
+| Setup (`bare`, `skills`, `mcp-docs`, `full`) | Arm | `job-configs/<stack>-<arm>.yaml` |
+| Software factory | The pocock workflow | `job-configs/<stack>-full-pocock.yaml`, `context/pocock/` |
+| Tickets | Build tickets: 39 on Inngest, 42 on LangChain | `specs/<stack>/tickets/` |
+| Adding features, solving bugs | Maintenance tasks: 4 changes and 6 repairs per stack | `maintenance.py` |
+| Basic, hidden and real tests, 92 in all | The verifier's `basic`, `hidden` and `real` families: 34 + 40 + 17 to 18 | `verifier/` |
+| The "tests" share (95.3%) | Hidden and real tests passed, reported beside the reward | [docs/results/metrics.md](../docs/results/metrics.md) |
+| 3 Docker containers per trial | `main` and its sidecar, then the verifier's pair, plus the dev server on Inngest | [Tasks, jobs and parallel trials](#tasks-jobs-and-parallel-trials) |
 
 ## Files a run writes
 
