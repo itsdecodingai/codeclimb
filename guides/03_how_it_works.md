@@ -103,7 +103,7 @@ Benchmark spec sections: Verifier, Hidden and real checks, Maintenance tasks.
 
 ## The article's words
 
-The run is written up in [I Benchmarked My Claude Code Setup. I Was Shocked.](https://www.decodingai.com/p/inngest-vs-langchain-coding-agents-benchmark) The article uses everyday words where this repo uses [GLOSSARY.md](../GLOSSARY.md)'s:
+The run is written up in [A Benchmark on Inngest vs. LangChain for Coding Agents](https://www.decodingai.com/p/inngest-vs-langchain-coding-agents-benchmark). The article uses everyday words where this repo uses [GLOSSARY.md](../GLOSSARY.md)'s:
 
 | The article says | This repo says | Where |
 |---|---|---|
