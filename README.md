@@ -181,7 +181,7 @@ No setup effect on reward or cost is detectable at 3 trials per cell. Every tabl
 
 | # | Article | Video |
 |---|---|---|
-| 1 | [How to Build a Durable and Secure Long-Running Agent](https://www.decodingai.com/p/build-durable-secure-long-running-agents) | — |
+| 1 | [How to Build a Durable and Secure Long-Running Agent](https://www.decodingai.com/p/build-durable-secure-long-running-agents) | <a href="https://www.youtube.com/watch?v=6Fhjl5-_EdE"><img src="assets/video-make-your-ai-agent-indestructible.jpg" alt="Make Your AI Agent Indestructible in 5 Steps" width="240"></a><br>[Make Your AI Agent Indestructible in 5 Steps](https://www.youtube.com/watch?v=6Fhjl5-_EdE) |
 | 2 | [Inngest vs LangChain: Which Durable Agent Stack to Pick?](https://www.decodingai.com/p/inngest-vs-langchain-durable-agent-stack) | — |
 | 3 | [I Benchmarked My Claude Code Setup. I Was Shocked.](https://www.decodingai.com/p/inngest-vs-langchain-coding-agents-benchmark) | — |
 
