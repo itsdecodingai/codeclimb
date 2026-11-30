@@ -1,7 +1,7 @@
 <div align="center">
   <h1>CodeClimb benchmark</h1>
   <h3>Coding-agent benchmark: measure whether skills, MCP servers and a software factory improve a coding agent</h3>
-  <p><a href="#quickstart">Quickstart</a> · <a href="#guides">Guides</a> · <a href="#see-it-in-action">See it in action</a> · <a href="#learn-more">Learn more</a> · <a href="#questions-and-troubleshooting">Questions</a></p>
+  <p><a href="#quickstart">Quickstart</a> · <a href="#guides">Guides</a> · <a href="#see-it-in-action">See it in action</a> · <a href="#results">Results</a> · <a href="#learn-more">Learn more</a> · <a href="#questions-and-troubleshooting">Questions</a></p>
   <h3>Sponsored by&nbsp;
     <a href="https://inngest.link/dai-gh"><picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/inngest-dark.svg">
@@ -94,6 +94,21 @@ The contract behind all of it is [docs/codeclimb-eval-spec.md](docs/codeclimb-ev
 ./start-full-run.sh
 ```
 
+The 90 trials produced the tables in [Results](#results). That run took 5 days, stopped and continued three times, and its real tier started on a GitHub Copilot login; every pocock trial graded on that login was regraded on the Claude API, and `start-full-run.sh` now puts the real tier there. Every departure from one clean run is in [docs/results/reproduce.md](docs/results/reproduce.md).
+
+### Run it with your coding agent
+
+```txt
+In the benchmark branch of https://github.com/itsdecodingai/codeclimb (set up per
+guides/01_setup.md if it isn't yet), follow guides/02_running.md#full-run and
+#continue-a-stopped-run to run the benchmark with ./start-full-run.sh, until it prints
+"all done; analyze with", then run that analyze.py command per #analysis. Use
+00_troubleshooting.md on any error. Before starting, ask me for the keys of
+01_setup.md#environment-variables and my go-ahead for about $560 of subscription usage.
+```
+
+## Results
+
 Nearly every build passes all 34 basic tests (reward 1.0), so `tests` is the share of hidden and real tests passed, the ones the coding agent never saw:
 
 | Stack | Workflow | $ / trial | min / trial | tests |
@@ -161,19 +176,6 @@ The run answers 4 comparisons, each on both stacks:
 | min / trial | 7.4 | 8.8 |
 
 No setup effect on reward or cost is detectable at 3 trials per cell. Every table, the code metrics and the trials kept out: [docs/results/metrics.md](docs/results/metrics.md).
-
-The run above took 5 days, stopped and continued three times, and its real tier started on a GitHub Copilot login; every pocock trial graded on that login was regraded on the Claude API, and `start-full-run.sh` now puts the real tier there. Every departure from one clean run is in [docs/results/reproduce.md](docs/results/reproduce.md).
-
-### Run it with your coding agent
-
-```txt
-In the benchmark branch of https://github.com/itsdecodingai/codeclimb (set up per
-guides/01_setup.md if it isn't yet), follow guides/02_running.md#full-run and
-#continue-a-stopped-run to run the benchmark with ./start-full-run.sh, until it prints
-"all done; analyze with", then run that analyze.py command per #analysis. Use
-00_troubleshooting.md on any error. Before starting, ask me for the keys of
-01_setup.md#environment-variables and my go-ahead for about $560 of subscription usage.
-```
 
 ## Learn more
 
