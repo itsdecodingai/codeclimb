@@ -94,33 +94,52 @@ The contract behind all of it is [docs/codeclimb-eval-spec.md](docs/codeclimb-ev
 ./start-full-run.sh
 ```
 
+Nearly every build passes all 34 basic tests (reward 1.0), so `tests` is the share of hidden and real tests passed, the ones the coding agent never saw:
+
+| Stack | Workflow | $ / trial | min / trial | tests |
+|---|---|---|---|---|
+| [Inngest](https://inngest.link/dai-gh) | one-shot, bare Claude Code | 12.65 | 46.9 | 95.3% |
+| LangChain | one-shot, bare Claude Code | 13.53 | 83.0 | 94.8% |
+| [Inngest](https://inngest.link/dai-gh) | Matt Pocock's skills software factory + vendor skills, MCP servers and docs | 30.92 | 112.7 | 90.8% |
+| LangChain | Matt Pocock's skills software factory + vendor skills, MCP servers and docs | 29.23 | 110.3 | 89.5% |
+
 The run answers 4 comparisons, each on both stacks:
 
 ![The 4 comparisons of the benchmark, Inngest vs. LangChain: vendor setup, software factory, code quality, adding features and solving bugs](assets/example-benchmark-comparisons.png)
 
-**Arms.** Nearly every build reaches reward 1.0, so the cells differ on the rest: `bare` passes 95% of the hidden and real tests on both stacks, the best other arm adds 1.1 points and the worst loses 12.7, and [Inngest](https://inngest.link/dai-gh) builds finish 1.6 to 1.8 times faster except on `mcp-docs`:
+**Vendor setups.** One-shot builds per stack and setup (an arm, in this repo's words), mean of 3 trials: `bare` scores 95% on both stacks, and [Inngest](https://inngest.link/dai-gh) builds finish 1.6 to 1.8 times faster except on `mcp-docs`:
 
-| Arm | [Inngest](https://inngest.link/dai-gh) $ / trial | Inngest agent min | Inngest hidden and real passed | LangChain $ / trial | LangChain agent min | LangChain hidden and real passed |
+| Stack | Setup | $ / trial | min / trial | Hidden | Real | Hidden + real |
 |---|---|---|---|---|---|---|
-| `bare` | 12.65 | 46.9 | 95.3% | 13.53 | 83.0 | 94.8% |
-| `skills` | 11.57 | 45.8 | 91.3% | 13.77 | 73.0 | 95.9% |
-| `mcp-docs` | 13.49 | 71.1 | 88.9% | 13.86 | 75.0 | 90.4% |
-| `full` | 11.81 | 48.0 | 95.3% | 15.01 | 78.1 | 82.1% |
+| [Inngest](https://inngest.link/dai-gh) | `bare` | 12.65 | 46.9 | 95.0% | 96.1% | 95.3% |
+| [Inngest](https://inngest.link/dai-gh) | `skills` | 11.57 | 45.8 | 92.5% | 88.5% | 91.3% |
+| [Inngest](https://inngest.link/dai-gh) | `mcp-docs` | 13.49 | 71.1 | 87.5% | 92.2% | 88.9% |
+| [Inngest](https://inngest.link/dai-gh) | `full` | 11.81 | 48.0 | 93.3% | 100% | 95.3% |
+| LangChain | `bare` | 13.53 | 83.0 | 95.8% | 92.6% | 94.8% |
+| LangChain | `skills` | 13.77 | 73.0 | 94.2% | 100% | 95.9% |
+| LangChain | `mcp-docs` | 13.86 | 75.0 | 90.0% | 91.2% | 90.4% |
+| LangChain | `full` | 15.01 | 78.1 | 94.2% | 55.3% | 82.1% |
 
-**Workflows.** Against the mean of the 4 one-shot arms, the pocock workflow (a software factory on Matt Pocock's skills) costs 2.1 to 2.5 times as much, passes no more hidden and real tests, and ends with 34.0 of 39 ([Inngest](https://inngest.link/dai-gh)) and 31.3 of 42 (LangChain) build tickets done:
+**Software factory.** The `full` one-shot setup against the software factory (the pocock workflow), where only the workflow changes: 1.9 to 2.6 times the cost, with tickets left on both stacks:
 
-| Stack | Workflow | Trials at reward 1.0 | Hidden and real tests passed | Mean $ per trial | Agent time, min |
-|---|---|---|---|---|---|
-| [Inngest](https://inngest.link/dai-gh) | one-shot | 12 / 12 | 93% | 12.38 | 53 |
-| [Inngest](https://inngest.link/dai-gh) | pocock | 3 / 3 | 91% | 30.92 | 113 |
-| LangChain | one-shot | 11 / 12 | 91% | 14.04 | 77 |
-| LangChain | pocock | 3 / 3 | 90% | 29.23 | 110 |
+| Stack | Metric | `full` one-shot | Software factory | Change |
+|---|---|---|---|---|
+| [Inngest](https://inngest.link/dai-gh) | $ / trial | 11.81 | 30.92 | 2.6x |
+| [Inngest](https://inngest.link/dai-gh) | min / trial | 48.0 | 112.7 | 2.3x |
+| [Inngest](https://inngest.link/dai-gh) | Hidden tests | 93.3% | 96.7% | +3.4 % |
+| [Inngest](https://inngest.link/dai-gh) | Real tests | 100% | 77.6% | −22.4 % |
+| [Inngest](https://inngest.link/dai-gh) | Tickets done (mean) | n/a | 34.0 of 39 | |
+| LangChain | $ / trial | 15.01 | 29.23 | 1.9x |
+| LangChain | min / trial | 78.1 | 110.3 | 1.4x |
+| LangChain | Hidden tests | 94.2% | 90.8% | −3.4 % |
+| LangChain | Real tests | 55.3% | 86.6% | +31.3 % |
+| LangChain | Tickets done (mean) | n/a | 31.3 of 42 | |
 
-4 pocock trials were first graded while the real tier's GitHub Copilot login was failing, which put the cells at 87% ([Inngest](https://inngest.link/dai-gh)) and 74% (LangChain); the table counts their regrades on the Claude API.
+4 software factory trials were first graded while the real tier's GitHub Copilot login was failing; the table counts their regrades on the Claude API.
 
-**Code quality.** Against the `full` one-shot builds, pocock writes twice the files, about 40% fewer type escapes, under half the lint findings, and takes line coverage from about 30% to about 70%:
+**Code quality.** The factory writes twice the files, about 40% fewer type escapes, fewer than half the lint findings, and takes test coverage from about 30% to about 70%:
 
-| Metric | [Inngest](https://inngest.link/dai-gh) `full` one-shot | Inngest pocock | LangChain `full` one-shot | LangChain pocock |
+| Metric | [Inngest](https://inngest.link/dai-gh) `full` one-shot | Inngest factory | LangChain `full` one-shot | LangChain factory |
 |---|---|---|---|---|
 | Files | 33 | 67 | 31 | 62 |
 | Code lines | 4,466 | 6,016 | 4,886 | 5,022 |
@@ -128,20 +147,20 @@ The run answers 4 comparisons, each on both stacks:
 | Type escapes per 1,000 lines | 33.3 | 20.2 | 36.8 | 20.0 |
 | Lint findings per 1,000 lines | 172 | 73 | 185 | 67 |
 | Max function complexity | 82 | 54 | 69 | 53 |
-| Line coverage % | 27.1 | 71.7 | 32.9 | 66.9 |
+| Test coverage % | 27.1 | 71.7 | 32.9 | 66.9 |
 
-**Maintenance.** On 4 changes and 6 repairs per stack, each from a reference build on the `bare` arm, LangChain resolves every trial and the gap in cost and agent time closes:
+**Adding features and solving bugs.** 4 features and 6 bugs per stack (the maintenance tasks), each run 3 times from a reference build on the `bare` setup: LangChain nails all 30 trials, and the difference in cost and coding time collapses:
 
 | | [Inngest](https://inngest.link/dai-gh) | LangChain |
 |---|---|---|
-| Trials resolved | 27 / 30 | 30 / 30 |
-| Changes | 10 / 12 | 12 / 12 |
-| Repairs | 17 / 18 | 18 / 18 |
+| All trials | 27/30 | 30/30 |
+| Features | 10/12 | 12/12 |
+| Bugs | 17/18 | 18/18 |
 | Hidden tests passed | 95.3% | 95.5% |
 | $ / trial | 0.82 | 0.88 |
-| Agent time, min | 7.4 | 8.8 |
+| min / trial | 7.4 | 8.8 |
 
-No arm effect on reward or cost is detectable at 3 trials per cell. Every table, the code metrics and the trials kept out: [docs/results/metrics.md](docs/results/metrics.md).
+No setup effect on reward or cost is detectable at 3 trials per cell. Every table, the code metrics and the trials kept out: [docs/results/metrics.md](docs/results/metrics.md).
 
 The run above took 5 days, stopped and continued three times, and its real tier started on a GitHub Copilot login; every pocock trial graded on that login was regraded on the Claude API, and `start-full-run.sh` now puts the real tier there. Every departure from one clean run is in [docs/results/reproduce.md](docs/results/reproduce.md).
 
